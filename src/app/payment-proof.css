@@ -1,0 +1,26 @@
+.pe-payment-evidence {
+  margin-block: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.pe-payment-evidence h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 650; }
+.pe-payment-evidence dl { display: grid; gap: 6px; margin: 0; }
+.pe-payment-evidence dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
+.pe-payment-evidence dt { color: var(--muted); }
+.pe-payment-evidence dd { margin: 0; overflow-wrap: anywhere; }
+.pe-payment-evidence img { display: block; width: 100%; max-height: 480px; margin-top: 14px; object-fit: contain; }
+.pe-payment-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pe-payment-method { max-width: 300px; }
+.pe-payment-upload { margin-top: 16px; }
+.pe-payment-scan { color: var(--muted); font-size: .85rem; }
+.pe-payment-scan p { margin: 8px 0; }
+.wf .pe-payment-form .wf-fields > label input[readonly] { background: var(--canvas); }
+.pe-payment-form button:disabled { opacity: .6; cursor: wait; }
+.pe-payment-form .wf-button { margin-top: 12px; }
+.pe-payment-form .wf-fields > label { min-width: 0; color: var(--ink); }
+.pe-payment-error { color: var(--unpaid-ink); }
+.renter-proof-note { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; }
+.pe-drawer-actions button:disabled { opacity: .5; cursor: not-allowed; }

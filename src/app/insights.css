@@ -1,0 +1,131 @@
+.pe-insights {
+  --chart-ink: var(--ink);
+  --chart-muted: var(--muted);
+  --chart-green: var(--green);
+  --chart-approved: #4b4b4b;
+  --chart-collected: #087654;
+  --chart-vacant: #e2e8f0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr);
+  gap: 24px;
+  color: var(--chart-ink);
+}
+
+html[data-theme="dark"] .pe-insights {
+  --chart-approved: #6b6b6b;
+  --chart-collected: #48c58e;
+  --chart-vacant: #39433f;
+}
+
+.pe-analysis-card {
+  min-width: 0;
+  padding: 1rem 0 1.2rem;
+  background: transparent;
+  border: 0; border-top: 1px solid #bac4bc;
+  border-radius: 0;
+}
+
+.pe-analysis-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .24rem .85rem;
+}
+
+.pe-analysis-heading h2 {
+  margin: 0;
+  color: var(--chart-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+
+.pe-analysis-range, .pe-chart-key, .pe-plot-month, .pe-plot-guides {
+  color: var(--chart-muted);
+  font-size: .8125rem;
+}
+
+.pe-analysis-range { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pe-chart-key { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .65rem 0 0; }
+.pe-chart-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.pe-chart-key i { display: block; width: .65rem; height: .65rem; border-radius: 2px; }
+.pe-key-approved { background-color: var(--chart-approved); }
+.pe-key-collected { background-color: var(--chart-collected); }
+
+.pe-performance { display: flex; flex-direction: column; }
+.pe-performance-chart {
+  --axis-width: 3.4rem;
+  --label-height: 1.65rem;
+  position: relative;
+  flex: 1;
+  min-height: 10rem;
+  margin: 1.1rem 0 0;
+}
+.pe-plot-guides { position: absolute; inset: .3rem 0 var(--label-height) var(--axis-width); pointer-events: none; }
+.pe-plot-guides > div { position: absolute; width: 100%; height: 0; border-top: 1px dashed #dfe2e6; }
+.pe-plot-guides > div:last-child { border-top: 1px solid #c9ced4; }
+.pe-plot-guides span {
+  position: absolute;
+  right: calc(100% + .7rem);
+  top: -1px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.pe-plot-months { position: absolute; inset: .3rem 0 0 var(--axis-width); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.pe-plot-months > li { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) var(--label-height); min-width: 0; }
+.pe-plot-months > li:focus-visible { outline: 2px solid var(--chart-green); outline-offset: 1px; border-radius: 3px; }
+.pe-plot-bars { display: flex; justify-content: center; align-items: flex-end; gap: min(4%, 4px); }
+.pe-plot-bars i { display: block; width: min(26%, 21px); border-radius: 3px 3px 0 0; }
+.pe-plot-month { align-self: end; justify-self: center; line-height: 1; }
+.pe-plot-months > li:last-child .pe-plot-month { color: var(--chart-ink); font-weight: 650; }
+.pe-plot-tooltip {
+  position: absolute; z-index: 2; bottom: 32%; left: 50%; transform: translateX(-50%);
+  display: none; padding: .55rem .7rem; border-radius: .45rem;
+  background: #19273a; color: #fff; box-shadow: 0 4px 12px #18253826;
+  font-size: .8rem; white-space: nowrap; line-height: 1.55; pointer-events: none;
+}
+.pe-plot-months li:hover .pe-plot-tooltip, .pe-plot-months li:focus .pe-plot-tooltip { display: grid; }
+.pe-plot-months li:first-child .pe-plot-tooltip { left: 0; transform: none; }
+.pe-plot-months li:last-child .pe-plot-tooltip { right: 0; left: auto; transform: none; }
+.pe-plot-tooltip strong { font-weight: 650; }
+.pe-plot-tooltip > span { display: flex; justify-content: space-between; gap: .6rem; color: #dadfe7; }
+.pe-plot-tooltip b { color: #fff; font-weight: 550; font-variant-numeric: tabular-nums; }
+
+.pe-occupancy-metric { display: flex; align-items: baseline; flex-wrap: wrap; gap: .18rem .6rem; margin: .65rem 0 .95rem; }
+.pe-occupancy-metric strong { font-size: 2.25rem; line-height: 1; font-weight: 570; letter-spacing: -.07em; }
+.pe-occupancy-metric small { font-size: .64em; line-height: 1; margin-left: .04em; }
+.pe-occupancy-metric > span { font-size: .83rem; color: var(--chart-muted); }
+.pe-occupancy-properties { display: grid; gap: .72rem; list-style: none; margin: 0; padding: 0; }
+.pe-occupancy-properties li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .33rem .85rem; }
+.pe-occupancy-properties a { justify-self: start; color: var(--chart-ink); font-size: .875rem; font-weight: 560; }
+.pe-occupancy-properties a:hover, .pe-occupancy-properties a:focus-visible { color: var(--chart-green); text-decoration: underline; text-underline-offset: .2em; }
+.pe-occupancy-count { color: var(--chart-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.pe-occupancy-segments { grid-column: 1 / -1; display: flex; gap: 3px; height: 6px; }
+.pe-occupancy-segments i { min-width: 0; flex: 1; border-radius: 1px; background: var(--chart-vacant); }
+.pe-occupancy-segments .is-occupied { background: var(--chart-collected); }
+
+@media (min-width: 1150px) {
+  .pe-performance-chart { min-height: 10.3rem; }
+}
+@media (max-width: 860px) {
+  .pe-insights { grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 1fr); }
+  .pe-analysis-card { padding-inline: 1.15rem; }
+}
+@media (max-width: 700px) {
+  .pe-insights { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .pe-analysis-card { padding: 1.05rem 1.1rem 1.15rem; }
+  .pe-performance-chart { --axis-width: 2.7rem; }
+  .pe-analysis-range { font-size: .79rem; }
+  .pe-chart-key { gap: 1rem; }
+}
+
+.pe-analysis-card { border:1px solid #dce0e6; border-radius:12px; background:#fff; padding:1.3rem 1.5rem; box-shadow:0 3px 12px #25324509; }
+@media(max-width:700px) { .pe-analysis-card { padding:1.15rem; } }
+.pe-analysis-card { border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 18px transparent; }
+.pe-chart-key button { display:inline-flex; align-items:center; gap:.4rem; padding:4px; color:inherit; border:0; background:transparent; cursor:pointer; font:inherit; }
+.pe-chart-key button[aria-pressed="false"] { opacity:.45; text-decoration:line-through; }
+.pe-plot-bars i { border-radius:4px 4px 0 0; }

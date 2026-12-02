@@ -1,0 +1,138 @@
+.renter {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  color: var(--ink);
+}
+.renter > * { min-width: 0; }
+.renter-head .pe-header-actions { align-items: end; }
+.renter-select {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+.renter-select select {
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.renter-kpis { margin: 0; }
+.renter-kpis .pe-kpi { background: var(--surface); }
+.renter-kpis .pe-kpi > strong small { font-size: .55em; }
+.renter-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.renter-chart { --axis-width: 4.6rem; min-height: 10.5rem; }
+.renter-chart .pe-plot-guides > div { border-color: var(--line); }
+.renter-chart .pe-plot-months > li:last-child .pe-plot-month {
+  color: var(--chart-muted);
+  font-weight: 400;
+}
+.renter-chart .pe-plot-months > li[data-active="true"] .pe-plot-month {
+  color: var(--chart-ink);
+  font-weight: 700;
+}
+.renter-card, .renter-history {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.renter-card { padding: 20px 24px; }
+.renter-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.renter h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.renter-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: .75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.renter-status.pending { background: var(--pending-bg); color: var(--pending-ink); border-color: var(--pending-line); }
+.renter-status.paid { background: var(--paid-bg); color: var(--paid-ink); border-color: var(--paid-line); }
+.renter-status.unpaid { background: var(--unpaid-bg); color: var(--unpaid-ink); border-color: var(--unpaid-line); }
+.renter-rows { margin: 12px 0 0; }
+.renter-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.renter-rows dt { color: var(--muted); }
+.renter-rows dd, .renter-readings dd { margin: 0; font-weight: 650; }
+.renter-rows small { display: block; }
+.renter-note {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: .82rem;
+}
+.renter-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.renter-readings div {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--canvas);
+}
+.renter-readings dt { color: var(--muted); font-size: .8rem; }
+.renter-readings dd { font-size: 1.2rem; }
+.renter-readings small { font-size: .7em; }
+.renter-history { overflow: hidden; }
+.renter-history-head { padding: 16px 24px; }
+.renter-table-wrap { overflow-x: auto; }
+.renter-history table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.renter-history :is(th, td) { padding: 10px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
+.renter-history thead th { background: var(--canvas); color: var(--muted); font-weight: 600; }
+.renter-history tbody th { font-weight: 500; }
+.renter-history tr[data-active="true"] { background: var(--active-bg); }
+html[data-theme="dark"] .renter-kpis .pe-kpi-outstanding strong { color: var(--unpaid-ink); }
+@media (max-width: 760px) {
+  .renter-pair { grid-template-columns: minmax(0, 1fr); }
+  .renter-chart { --axis-width: 4.1rem; }
+  .renter-card { padding: 16px; }
+}
+@media (max-width: 640px) {
+  .renter-history .renter-bill-line { display: none; }
+  .renter-history :is(th, td) { padding-inline: 8px; }
+  .renter-history tbody th { white-space: normal; }
+}
+@media (max-width: 560px) {
+  .renter-history table, .renter-history tbody { display: block; }
+  .renter-history thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .renter-history tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .renter-history tbody :is(th, td) { padding: 0; border: 0; }
+  .renter-history .renter-history-total, .renter-history .renter-history-actions { text-align: right; }
+}
